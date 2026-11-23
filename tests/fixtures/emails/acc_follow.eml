@@ -1,0 +1,18 @@
+From: "ACC eDocket" <noreply@azcc.gov>
+To: docketwatch@example.com
+Subject: New document filed in followed docket E-01345A-25-0105
+Date: Thu, 19 Nov 2026 09:05:00 -0700
+X-Fixture: synthetic test data, not a real ACC notice
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>A new document has been filed in a docket you follow.</p>
+<p>Docket Number: E-01345A-25-0105<br>
+Description: Example Party Post-Hearing Brief on Extra High Load Factor rate design<br>
+Filed By: EXAMPLE PARTY<br>
+Document Type: Brief<br>
+Date Filed: 11/18/2026<br>
+<a href="https://docket.images.azcc.gov/E999999901.pdf?i=1">View Document</a></p>
+<p><a href="https://efiling.azcc.gov/login">Manage followed dockets</a></p>
+</body></html>

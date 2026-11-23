@@ -1,0 +1,32 @@
+[project]
+name = "large-load-docket-watch"
+version = "0.1.0"
+description = "Weekly digest of data center and large-load tariff filings at the ACC, CPUC and FERC"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "anthropic>=0.40",
+  "beautifulsoup4>=4.12",
+  "Jinja2>=3.1",
+  "Markdown>=3.5",
+  "pypdf>=4.0",
+  "PyYAML>=6.0",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+docketwatch = "docketwatch.__main__:main"
+
+[tool.setuptools]
+packages = ["docketwatch", "docketwatch.sources"]
+
+[tool.setuptools.package-data]
+docketwatch = ["templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ title }}{% endblock %}</title>
+<meta name="description" content="Weekly digest of data center and large-load tariff filings at the Arizona Corporation Commission, the CPUC and FERC.">
+<link rel="stylesheet" href="{{ root }}/style.css">
+<link rel="alternate" type="application/rss+xml" title="{{ title }}" href="{{ root }}/feed.xml">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="kicker"><span class="dot acc"></span>ACC <span class="dot cpuc"></span>CPUC <span class="dot ferc"></span>FERC</div>
+    <a class="brand" href="{{ root }}/index.html">{{ title }}</a>
+    <p class="dek">What changed this week in the rules for powering data centers in Arizona and California.</p>
+  </div>
+</header>
+<main class="wrap">
+{% block main %}{% endblock %}
+</main>
+<footer class="wrap foot">
+  <p>Built from the commissions' own notification emails, the Federal Register API and press RSS, then summarized with Claude.
+  Summaries can miss nuance: open the filing before relying on it.
+  {% if config.settings.repo_url %}<a href="{{ config.settings.repo_url }}">Source code</a> ·{% endif %}
+  <a href="{{ root }}/feed.xml">RSS</a> · Updated {{ built | date }}</p>
+</footer>
+</body>
+</html>

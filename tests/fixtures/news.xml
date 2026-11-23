@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>fixture</title>
+<item><title>Example headline about PG&amp;E Rule 30 - Example Outlet</title><link>https://news.example.com/a</link>
+<pubDate>Tue, 17 Nov 2026 15:00:00 GMT</pubDate><source url="https://news.example.com">Example Outlet</source></item>
+<item><title>Old story - Example Outlet</title><link>https://news.example.com/old</link>
+<pubDate>Tue, 01 Sep 2026 15:00:00 GMT</pubDate><source url="https://news.example.com">Example Outlet</source></item>
+</channel></rss>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="grid">
+  <article class="lead">
+    {% if latest %}
+      <p class="label">Latest digest</p>
+      <h1><a href="{{ latest.href }}">{{ latest.label }}</a></h1>
+      <div class="digest">{{ latest.html | safe }}</div>
+    {% else %}
+      <h1>No digests yet</h1>
+      <p>The first digest publishes after the first weekly run.</p>
+    {% endif %}
+  </article>
+
+  <aside class="side">
+    <section>
+      <h2>Filings per week</h2>
+      <p class="legend">
+        {% for c, col in colors.items() %}<span><i style="background:{{ col }}"></i>{{ c }}</span>{% endfor %}
+      </p>
+      {{ chart | safe }}
+      <p class="note">{{ total }} filings tracked since the first run. Press items not counted.</p>
+    </section>
+
+    <section>
+      <h2>Dockets watched</h2>
+      {% for comm in ["ACC", "CPUC", "FERC"] %}
+        <h3>{{ config.commission_name(comm) }}</h3>
+        <ul class="dockets {{ comm | lower }}">
+        {% for row in dockets if row.d.commission == comm %}
+          <li>
+            <a href="dockets/{{ row.d.slug }}.html"><strong>{{ row.d.id }}</strong> {{ row.d.title }}</a>
+            <span class="meta">{{ row.count }} filing{{ "s" if row.count != 1 }}{% if row.last %} · last {{ row.last | date }}{% endif %}</span>
+          </li>
+        {% endfor %}
+        </ul>
+      {% endfor %}
+    </section>
+
+    {% if archive %}
+    <section>
+      <h2>Earlier digests</h2>
+      <ul class="archive">
+        {% for d in archive %}<li><a href="{{ d.href }}">{{ d.label }}</a><span class="meta">{{ d.filings }} filings</span></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

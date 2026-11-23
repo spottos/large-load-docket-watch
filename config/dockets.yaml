@@ -1,0 +1,94 @@
+# Dockets watched by the weekly digest.
+#
+# id        Docket number exactly as the commission writes it.
+# aliases   Other strings that identify the same matter in titles, emails or news
+#           (resolution numbers, advice letter numbers, project names).
+# news      Search terms for the press scan. Leave empty to skip press for a docket.
+# why       One line the summarizer uses as context. Keep it current.
+
+settings:
+  digest_title: Large-Load Docket Watch
+  timezone: America/Los_Angeles
+  lookback_days: 7
+  site_url: ""            # e.g. https://<your-username>.github.io/large-load-docket-watch
+  repo_url: ""            # e.g. https://github.com/<your-username>/large-load-docket-watch
+  llm_model: claude-sonnet-5-5
+  max_pdf_pages: 25        # pages read per filing before summarizing
+  max_pdf_chars: 60000
+
+commissions:
+  ACC:
+    name: Arizona Corporation Commission
+    docket_url: https://edocket.azcc.gov/
+  CPUC:
+    name: California Public Utilities Commission
+    docket_url: https://apps.cpuc.ca.gov/apex/f?p=401:56:0::NO:RP,57,RIR:P5_PROCEEDING_SELECT:{compact}
+  FERC:
+    name: Federal Energy Regulatory Commission
+    docket_url: https://elibrary.ferc.gov/eLibrary/search
+
+dockets:
+  # Arizona
+  - id: E-00000A-25-0069
+    commission: ACC
+    title: ACC generic inquiry into rate classes for data centers and large loads
+    why: Statewide policy docket. A universal large-load tariff plus energy supply agreements (the "hybrid pathway") is being discussed here.
+    news: ['"Corporation Commission" "data center" tariff', '"large load" Arizona Corporation Commission']
+
+  - id: E-01345A-25-0105
+    commission: ACC
+    title: APS 2025 rate case
+    why: Includes proposed changes to the Extra High Load Factor (XHLF) rate that applies to data centers.
+    aliases: [XHLF, "Extra High Load Factor"]
+    news: ['APS rate case "Extra High Load Factor"', 'APS rate case data centers']
+
+  - id: E-01933A-25-0103
+    commission: ACC
+    title: TEP rate case
+    why: Commissioners have asked whether residential customers subsidize Project Blue infrastructure. The annual formula rate moves that question into yearly filings.
+    news: ['"Tucson Electric Power" rate case']
+
+  - id: E-01933A-25-0187
+    commission: ACC
+    title: TEP energy supply agreement for Project Blue (286 MW)
+    why: Approved December 2025. Watch for rehearing or appeal activity.
+    aliases: ["Project Blue", "Humphrey's Peak"]
+    news: ['"Project Blue" Tucson data center']
+
+  # California
+  - id: A.24-11-007
+    commission: CPUC
+    title: PG&E Electric Rule 30, transmission-level retail service for large loads
+    why: Sets interconnection terms and cost allocation for data centers. Interim rule in place, final decision pending.
+    aliases: ["Rule 30"]
+    news: ['PG&E "Rule 30" data center']
+
+  - id: R.26-04-009
+    commission: CPUC
+    title: Rulemaking on California Advanced Electric Rate Design
+    why: Track 1 covers large-load and data center rates under SB 57.
+    aliases: ["SB 57"]
+    news: ['CPUC "SB 57" data center rates']
+
+  - id: AL-7785-E
+    commission: CPUC
+    title: PG&E data center advice letters (AL 7785-E, Google 250 MW San Jose)
+    why: Shows how the CPUC treats individual deals while the general Rule 30 rules are pending.
+    aliases: ["7785-E", "E-5455"]
+    news: ['PG&E Google San Jose data center CPUC']
+
+  # Federal
+  - id: RM26-4-000
+    commission: FERC
+    title: FERC large-load interconnection rulemaking
+    why: Federal rules for connecting large loads to the transmission grid. Both the ACC and CPUC participate.
+    federal_register: true
+    news: ['FERC "large load" interconnection rule']
+
+  - id: EL26-71-000
+    commission: FERC
+    title: FERC show cause order on large-load tariffs
+    why: CAISO and the California utilities filed large-load tariff changes in response, including early energization under operating limits.
+    aliases: ["ER27-532"]
+    federal_register: true
+    news: ['CAISO large load tariff FERC']

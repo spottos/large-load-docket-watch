@@ -1,0 +1,7 @@
+{"count": 2, "results": [
+ {"title": "Example Large Load Interconnection Notice (synthetic fixture)", "type": "Proposed Rule", "publication_date": "2026-11-18",
+  "html_url": "https://www.federalregister.gov/documents/2026/11/18/example-fixture", "pdf_url": "https://example.gov/fixture.pdf",
+  "agencies": [{"name": "Federal Energy Regulatory Commission"}], "abstract": "Synthetic abstract used only in tests."},
+ {"title": "Old notice outside the window", "type": "Notice", "publication_date": "2025-10-23",
+  "html_url": "https://www.federalregister.gov/documents/2025/10/23/old-fixture", "agencies": [], "abstract": ""}
+]}

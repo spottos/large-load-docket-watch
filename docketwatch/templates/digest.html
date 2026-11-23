@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ digest.label }} · {{ title }}{% endblock %}
+{% block main %}
+<article class="lead single">
+  <p class="label"><a href="../index.html">Home</a> / Digest</p>
+  <h1>{{ digest.label }}</h1>
+  <div class="digest">{{ digest.html | safe }}</div>
+  <nav class="pager">
+    {% if older %}<a href="{{ older.week_end }}.html">&larr; {{ older.label }}</a>{% else %}<span></span>{% endif %}
+    {% if newer %}<a href="{{ newer.week_end }}.html">{{ newer.label }} &rarr;</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}
